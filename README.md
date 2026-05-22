@@ -1,6 +1,7 @@
 # NBFNet: Neural Bellman-Ford Networks #
 
 This is the official codebase of the paper
+[GitHub Link](https://github.com/DeepGraphLearning/NBFNet.git)
 
 [Neural Bellman-Ford Networks: A General Graph Neural Network Framework for Link Prediction][paper]
 
