@@ -1,0 +1,477 @@
+12:20:16   Config file: config/inductive/wn18rr.yaml
+12:20:16   {'dataset': {'class': 'WN18RRInductive',
+             'path': '/scratch/sl9030/gml/NBFNet/datasets/',
+             'version': 'v1'},
+ 'engine': {'batch_size': 32, 'gpus': [0]},
+ 'metric': 'mrr',
+ 'optimizer': {'class': 'Adam', 'lr': 0.005},
+ 'output_dir': '/scratch/sl9030/gml/NBFNet/results/',
+ 'task': {'adversarial_temperature': 1,
+          'class': 'InductiveKnowledgeGraphCompletion',
+          'criterion': 'bce',
+          'full_batch_eval': True,
+          'model': {'aggregate_func': 'pna',
+                    'class': 'NBFNet',
+                    'dependent': False,
+                    'hidden_dims': [32, 32, 32, 32, 32, 32],
+                    'input_dim': 32,
+                    'layer_norm': True,
+                    'message_func': 'distmult',
+                    'short_cut': True},
+          'num_negative': 32,
+          'sample_weight': False,
+          'strict_negative': True},
+ 'train': {'num_epoch': 20}}
+12:20:16   WN18RRInductive(
+  #entity: 2746
+  #relation: 9
+  #triplet: 5410
+)
+12:20:16   #train: 5410, #valid: 630, #test: 188
+12:20:16   Preprocess training set
+12:20:18   {'batch_size': 32,
+ 'class': 'core.Engine',
+ 'gpus': [0],
+ 'gradient_interval': 1,
+ 'log_interval': 100,
+ 'logger': 'logging',
+ 'num_worker': 0,
+ 'optimizer': {'amsgrad': False,
+               'betas': (0.9, 0.999),
+               'class': 'optim.Adam',
+               'eps': 1e-08,
+               'lr': 0.005,
+               'weight_decay': 0},
+ 'scheduler': None,
+ 'task': {'adversarial_temperature': 1,
+          'class': 'tasks.InductiveKnowledgeGraphCompletion',
+          'criterion': 'bce',
+          'fact_ratio': None,
+          'filtered_ranking': True,
+          'full_batch_eval': True,
+          'margin': 6,
+          'metric': ('mr', 'mrr', 'hits@1', 'hits@3', 'hits@10', 'hits@10_50'),
+          'model': {'activation': 'relu',
+                    'aggregate_func': 'pna',
+                    'class': 'model.NBFNet',
+                    'concat_hidden': False,
+                    'dependent': False,
+                    'hidden_dims': [32, 32, 32, 32, 32, 32],
+                    'input_dim': 32,
+                    'layer_norm': True,
+                    'message_func': 'distmult',
+                    'num_beam': 10,
+                    'num_mlp_layer': 2,
+                    'num_relation': tensor(9),
+                    'path_topk': 10,
+                    'remove_one_hop': False,
+                    'short_cut': True,
+                    'symmetric': False},
+          'num_negative': 32,
+          'sample_weight': False,
+          'strict_negative': True},
+ 'test_set': {'class': 'dataset.Subset',
+              'dataset': {'class': 'datasets.WN18RRInductive',
+                          'path': '/scratch/sl9030/gml/NBFNet/datasets/',
+                          'verbose': 1,
+                          'version': 'v1'},
+              'indices': range(6040, 6228)},
+ 'train_set': {'class': 'dataset.Subset',
+               'dataset': {'class': 'datasets.WN18RRInductive',
+                           'path': '/scratch/sl9030/gml/NBFNet/datasets/',
+                           'verbose': 1,
+                           'version': 'v1'},
+               'indices': range(0, 5410)},
+ 'valid_set': {'class': 'dataset.Subset',
+               'dataset': {'class': 'datasets.WN18RRInductive',
+                           'path': '/scratch/sl9030/gml/NBFNet/datasets/',
+                           'verbose': 1,
+                           'version': 'v1'},
+               'indices': range(5410, 6040)}}
+12:20:18   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:20:18   Epoch 0 begin
+12:21:12   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:21:12   binary cross entropy: 0.701424
+12:21:25   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:21:25   binary cross entropy: 0.336193
+12:21:34   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:21:34   Epoch 0 end
+12:21:34   duration: 1.27 mins
+12:21:34   speed: 2.22 batch / sec
+12:21:34   ETA: 1.27 mins
+12:21:34   max GPU memory: 1796.7 MiB
+12:21:34   ------------------------------
+12:21:34   average binary cross entropy: 0.399225
+12:21:34   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:21:34   Epoch 1 begin
+12:21:38   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:21:38   binary cross entropy: 0.34746
+12:21:52   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:21:52   binary cross entropy: 0.279658
+12:21:57   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:21:57   Epoch 1 end
+12:21:57   duration: 22.28 secs
+12:21:57   speed: 7.63 batch / sec
+12:21:57   ETA: 0.00 secs
+12:21:57   max GPU memory: 1796.7 MiB
+12:21:57   ------------------------------
+12:21:57   average binary cross entropy: 0.372231
+12:21:57   Save checkpoint to model_epoch_2.pth
+12:21:57   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:21:57   Evaluate on valid
+12:21:59   ------------------------------
+12:21:59   hits@1: 0
+12:21:59   hits@10: 0.65873
+12:21:59   hits@10_50: 0.898012
+12:21:59   hits@3: 0.546032
+12:21:59   mr: 145.513
+12:21:59   mrr: 0.283469
+12:21:59   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:21:59   Epoch 2 begin
+12:22:07   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:22:07   binary cross entropy: 0.37781
+12:22:21   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:22:21   binary cross entropy: 0.368793
+12:22:22   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:22:22   Epoch 2 end
+12:22:22   duration: 25.04 secs
+12:22:22   speed: 6.79 batch / sec
+12:22:22   ETA: 25.04 secs
+12:22:22   max GPU memory: 1797.6 MiB
+12:22:22   ------------------------------
+12:22:22   average binary cross entropy: 0.366494
+12:22:22   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:22:22   Epoch 3 begin
+12:22:34   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:22:34   binary cross entropy: 0.572017
+12:22:44   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:22:44   Epoch 3 end
+12:22:44   duration: 22.47 secs
+12:22:44   speed: 7.57 batch / sec
+12:22:44   ETA: 0.00 secs
+12:22:44   max GPU memory: 1797.6 MiB
+12:22:44   ------------------------------
+12:22:44   average binary cross entropy: 0.365829
+12:22:44   Save checkpoint to model_epoch_4.pth
+12:22:44   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:22:44   Evaluate on valid
+12:22:47   ------------------------------
+12:22:47   hits@1: 0
+12:22:47   hits@10: 0.666667
+12:22:47   hits@10_50: 0.905796
+12:22:47   hits@3: 0.580952
+12:22:47   mr: 138.494
+12:22:47   mrr: 0.292425
+12:22:47   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:22:47   Epoch 4 begin
+12:22:50   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:22:50   binary cross entropy: 0.367092
+12:23:03   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:23:03   binary cross entropy: 0.299242
+12:23:09   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:23:09   Epoch 4 end
+12:23:09   duration: 24.97 secs
+12:23:09   speed: 6.81 batch / sec
+12:23:09   ETA: 24.97 secs
+12:23:09   max GPU memory: 1797.6 MiB
+12:23:09   ------------------------------
+12:23:09   average binary cross entropy: 0.359086
+12:23:09   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:23:09   Epoch 5 begin
+12:23:16   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:23:16   binary cross entropy: 0.446093
+12:23:29   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:23:29   binary cross entropy: 0.415329
+12:23:31   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:23:31   Epoch 5 end
+12:23:31   duration: 22.18 secs
+12:23:31   speed: 7.67 batch / sec
+12:23:31   ETA: 0.00 secs
+12:23:31   max GPU memory: 1797.6 MiB
+12:23:31   ------------------------------
+12:23:31   average binary cross entropy: 0.358068
+12:23:31   Save checkpoint to model_epoch_6.pth
+12:23:31   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:23:31   Evaluate on valid
+12:23:34   ------------------------------
+12:23:34   hits@1: 0
+12:23:34   hits@10: 0.669048
+12:23:34   hits@10_50: 0.909733
+12:23:34   hits@3: 0.568254
+12:23:34   mr: 135.608
+12:23:34   mrr: 0.292989
+12:23:34   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:23:34   Epoch 6 begin
+12:23:45   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:23:45   binary cross entropy: 0.327565
+12:23:56   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:23:56   Epoch 6 end
+12:23:56   duration: 24.93 secs
+12:23:56   speed: 6.82 batch / sec
+12:23:56   ETA: 24.93 secs
+12:23:56   max GPU memory: 1797.6 MiB
+12:23:56   ------------------------------
+12:23:56   average binary cross entropy: 0.352381
+12:23:56   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:23:56   Epoch 7 begin
+12:23:58   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:23:58   binary cross entropy: 0.41594
+12:24:11   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:24:11   binary cross entropy: 0.247109
+12:24:19   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:24:19   Epoch 7 end
+12:24:19   duration: 22.35 secs
+12:24:19   speed: 7.61 batch / sec
+12:24:19   ETA: 0.00 secs
+12:24:19   max GPU memory: 1797.6 MiB
+12:24:19   ------------------------------
+12:24:19   average binary cross entropy: 0.355193
+12:24:19   Save checkpoint to model_epoch_8.pth
+12:24:19   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:24:19   Evaluate on valid
+12:24:21   ------------------------------
+12:24:21   hits@1: 0
+12:24:21   hits@10: 0.665079
+12:24:21   hits@10_50: 0.911472
+12:24:21   hits@3: 0.576984
+12:24:21   mr: 128.869
+12:24:21   mrr: 0.293647
+12:24:21   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:24:21   Epoch 8 begin
+12:24:27   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:24:27   binary cross entropy: 0.330406
+12:24:40   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:24:40   binary cross entropy: 0.316337
+12:24:44   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:24:44   Epoch 8 end
+12:24:44   duration: 24.94 secs
+12:24:44   speed: 6.82 batch / sec
+12:24:44   ETA: 24.94 secs
+12:24:44   max GPU memory: 1797.6 MiB
+12:24:44   ------------------------------
+12:24:44   average binary cross entropy: 0.348793
+12:24:44   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:24:44   Epoch 9 begin
+12:24:53   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:24:53   binary cross entropy: 0.426925
+12:25:06   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:25:06   Epoch 9 end
+12:25:06   duration: 22.32 secs
+12:25:06   speed: 7.62 batch / sec
+12:25:06   ETA: 0.00 secs
+12:25:06   max GPU memory: 1797.6 MiB
+12:25:06   ------------------------------
+12:25:06   average binary cross entropy: 0.346197
+12:25:06   Save checkpoint to model_epoch_10.pth
+12:25:06   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:25:06   Evaluate on valid
+12:25:09   ------------------------------
+12:25:09   hits@1: 0
+12:25:09   hits@10: 0.669841
+12:25:09   hits@10_50: 0.91652
+12:25:09   hits@3: 0.57381
+12:25:09   mr: 126.869
+12:25:09   mrr: 0.293603
+12:25:09   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:25:09   Epoch 10 begin
+12:25:09   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:25:09   binary cross entropy: 0.349018
+12:25:22   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:25:22   binary cross entropy: 0.231409
+12:25:31   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:25:31   Epoch 10 end
+12:25:31   duration: 25.16 secs
+12:25:31   speed: 6.76 batch / sec
+12:25:31   ETA: 25.16 secs
+12:25:31   max GPU memory: 1797.6 MiB
+12:25:31   ------------------------------
+12:25:31   average binary cross entropy: 0.344219
+12:25:31   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:25:31   Epoch 11 begin
+12:25:35   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:25:35   binary cross entropy: 0.286616
+12:25:48   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:25:48   binary cross entropy: 0.332189
+12:25:54   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:25:54   Epoch 11 end
+12:25:54   duration: 22.47 secs
+12:25:54   speed: 7.57 batch / sec
+12:25:54   ETA: 0.00 secs
+12:25:54   max GPU memory: 1797.6 MiB
+12:25:54   ------------------------------
+12:25:54   average binary cross entropy: 0.34737
+12:25:54   Save checkpoint to model_epoch_12.pth
+12:25:54   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:25:54   Evaluate on valid
+12:25:56   ------------------------------
+12:25:56   hits@1: 0
+12:25:56   hits@10: 0.673016
+12:25:56   hits@10_50: 0.923447
+12:25:56   hits@3: 0.57619
+12:25:56   mr: 115.299
+12:25:56   mrr: 0.295954
+12:25:56   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:25:56   Epoch 12 begin
+12:26:04   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:26:04   binary cross entropy: 0.390304
+12:26:18   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:26:18   binary cross entropy: 0.453029
+12:26:19   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:26:19   Epoch 12 end
+12:26:19   duration: 25.24 secs
+12:26:19   speed: 6.74 batch / sec
+12:26:19   ETA: 25.24 secs
+12:26:19   max GPU memory: 1797.6 MiB
+12:26:19   ------------------------------
+12:26:19   average binary cross entropy: 0.342365
+12:26:19   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:26:19   Epoch 13 begin
+12:26:31   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:26:31   binary cross entropy: 0.328888
+12:26:41   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:26:41   Epoch 13 end
+12:26:41   duration: 22.50 secs
+12:26:41   speed: 7.55 batch / sec
+12:26:41   ETA: 0.00 secs
+12:26:41   max GPU memory: 1797.6 MiB
+12:26:41   ------------------------------
+12:26:41   average binary cross entropy: 0.343914
+12:26:41   Save checkpoint to model_epoch_14.pth
+12:26:41   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:26:41   Evaluate on valid
+12:26:44   ------------------------------
+12:26:44   hits@1: 0
+12:26:44   hits@10: 0.679365
+12:26:44   hits@10_50: 0.920076
+12:26:44   hits@3: 0.569841
+12:26:44   mr: 120.878
+12:26:44   mrr: 0.292717
+12:26:44   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:26:44   Epoch 14 begin
+12:26:47   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:26:47   binary cross entropy: 0.375897
+12:27:00   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:27:00   binary cross entropy: 0.24821
+12:27:07   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:27:07   Epoch 14 end
+12:27:07   duration: 25.36 secs
+12:27:07   speed: 6.70 batch / sec
+12:27:07   ETA: 25.36 secs
+12:27:07   max GPU memory: 1797.6 MiB
+12:27:07   ------------------------------
+12:27:07   average binary cross entropy: 0.345194
+12:27:07   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:27:07   Epoch 15 begin
+12:27:13   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:27:13   binary cross entropy: 0.295287
+12:27:27   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:27:27   binary cross entropy: 0.318048
+12:27:29   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:27:29   Epoch 15 end
+12:27:29   duration: 22.68 secs
+12:27:29   speed: 7.50 batch / sec
+12:27:29   ETA: 0.00 secs
+12:27:29   max GPU memory: 1797.6 MiB
+12:27:29   ------------------------------
+12:27:29   average binary cross entropy: 0.337983
+12:27:29   Save checkpoint to model_epoch_16.pth
+12:27:29   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:27:29   Evaluate on valid
+12:27:32   ------------------------------
+12:27:32   hits@1: 0
+12:27:32   hits@10: 0.677778
+12:27:32   hits@10_50: 0.91916
+12:27:32   hits@3: 0.57381
+12:27:32   mr: 121.406
+12:27:32   mrr: 0.296057
+12:27:32   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:27:32   Epoch 16 begin
+12:27:43   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:27:43   binary cross entropy: 0.254495
+12:27:55   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:27:55   Epoch 16 end
+12:27:55   duration: 25.26 secs
+12:27:55   speed: 6.73 batch / sec
+12:27:55   ETA: 25.26 secs
+12:27:55   max GPU memory: 1797.6 MiB
+12:27:55   ------------------------------
+12:27:55   average binary cross entropy: 0.339646
+12:27:55   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:27:55   Epoch 17 begin
+12:27:56   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:27:56   binary cross entropy: 0.371268
+12:28:09   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:28:09   binary cross entropy: 0.419086
+12:28:17   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:28:17   Epoch 17 end
+12:28:17   duration: 22.38 secs
+12:28:17   speed: 7.60 batch / sec
+12:28:17   ETA: 0.00 secs
+12:28:17   max GPU memory: 1797.6 MiB
+12:28:17   ------------------------------
+12:28:17   average binary cross entropy: 0.335282
+12:28:17   Save checkpoint to model_epoch_18.pth
+12:28:17   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:28:17   Evaluate on valid
+12:28:20   ------------------------------
+12:28:20   hits@1: 0
+12:28:20   hits@10: 0.675397
+12:28:20   hits@10_50: 0.920846
+12:28:20   hits@3: 0.571429
+12:28:20   mr: 121.487
+12:28:20   mrr: 0.293893
+12:28:20   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:28:20   Epoch 18 begin
+12:28:25   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:28:25   binary cross entropy: 0.310116
+12:28:38   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:28:38   binary cross entropy: 0.24566
+12:28:42   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:28:42   Epoch 18 end
+12:28:42   duration: 25.29 secs
+12:28:42   speed: 6.72 batch / sec
+12:28:42   ETA: 25.29 secs
+12:28:42   max GPU memory: 1797.6 MiB
+12:28:42   ------------------------------
+12:28:42   average binary cross entropy: 0.338832
+12:28:42   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:28:42   Epoch 19 begin
+12:28:52   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:28:52   binary cross entropy: 0.306352
+12:29:05   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:29:05   Epoch 19 end
+12:29:05   duration: 22.30 secs
+12:29:05   speed: 7.62 batch / sec
+12:29:05   ETA: 0.00 secs
+12:29:05   max GPU memory: 1797.6 MiB
+12:29:05   ------------------------------
+12:29:05   average binary cross entropy: 0.350519
+12:29:05   Save checkpoint to model_epoch_20.pth
+12:29:05   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:29:05   Evaluate on valid
+12:29:07   ------------------------------
+12:29:07   hits@1: 0
+12:29:07   hits@10: 0.669048
+12:29:07   hits@10_50: 0.91366
+12:29:07   hits@3: 0.563492
+12:29:07   mr: 132.388
+12:29:07   mrr: 0.292973
+12:29:07   Load checkpoint from model_epoch_16.pth
+12:29:07   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:29:07   Evaluate on valid
+12:29:10   ------------------------------
+12:29:10   hits@1: 0
+12:29:10   hits@10: 0.677778
+12:29:10   hits@10_50: 0.91916
+12:29:10   hits@3: 0.57381
+12:29:10   mr: 121.406
+12:29:10   mrr: 0.296057
+12:29:10   >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+12:29:10   Evaluate on test
+12:29:11   ------------------------------
+12:29:11   hits@1: 0
+12:29:11   hits@10: 0.829787
+12:29:11   hits@10_50: 0.955581
+12:29:11   hits@3: 0.720745
+12:29:11   mr: 27.8883
+12:29:11   mrr: 0.369291
