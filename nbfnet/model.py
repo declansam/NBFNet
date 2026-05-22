@@ -19,7 +19,7 @@ class NeuralBellmanFordNetwork(nn.Module, core.Configurable):
     def __init__(self, input_dim, hidden_dims, num_relation=None, symmetric=False,
                  message_func="distmult", aggregate_func="pna", short_cut=False, layer_norm=False, activation="relu",
                  concat_hidden=False, num_mlp_layer=2, dependent=True, remove_one_hop=False,
-                 num_beam=10, path_topk=10):
+                 num_beam=10, path_topk=10, ppr_k=None):
         super(NeuralBellmanFordNetwork, self).__init__()
 
         if not isinstance(hidden_dims, Sequence):
@@ -37,6 +37,7 @@ class NeuralBellmanFordNetwork(nn.Module, core.Configurable):
         self.remove_one_hop = remove_one_hop
         self.num_beam = num_beam
         self.path_topk = path_topk
+        self.ppr_k = ppr_k
 
         self.layers = nn.ModuleList()
         for i in range(len(self.dims) - 1):
@@ -92,6 +93,40 @@ class NeuralBellmanFordNetwork(nn.Module, core.Configurable):
                             num_relation=1, meta_dict=graph.meta_dict, **graph.data_dict)
         return graph
 
+    @torch.no_grad()
+    def compute_ppr(self, adj_norm, num_node, source, alpha=0.85, num_iter=20):
+        pi = torch.zeros(num_node, device=self.device)
+        pi[source] = 1.0
+        teleport = pi.clone()
+        for _ in range(num_iter):
+            pi = alpha * teleport + (1 - alpha) * torch.sparse.mm(adj_norm, pi.unsqueeze(-1)).squeeze(-1)
+        return pi
+
+    def ppr_subgraph(self, graph, h_index, k=100):
+        num_node = graph.num_node
+        # deduplicate to simple undirected graph, matching homoTrainGraph (nx.Graph) in ppr_sampler.py
+        edges = graph.edge_list[:, :2].unique(dim=0)
+        src, dst = edges[:, 0], edges[:, 1]
+        degree = torch.zeros(num_node, device=self.device)
+        degree.scatter_add_(0, src, torch.ones(len(src), device=self.device))
+        degree = degree.clamp(min=1)
+        # precompute D^{-1}A once, reuse across sources in the batch (matches PPR_W in ppr_sampler.py)
+        adj_norm = torch.sparse_coo_tensor(
+            torch.stack([src, dst]),
+            1.0 / degree[src],
+            (num_node, num_node),
+            device=self.device
+        )
+        node_mask = torch.zeros(num_node, dtype=torch.bool, device=self.device)
+        for source in h_index.unique():
+            ppr = self.compute_ppr(adj_norm, num_node, source.item())
+            _, topk_nodes = ppr.topk(min(k, num_node))
+            node_mask[topk_nodes] = True
+        node_mask[h_index] = True
+        edge_src, edge_dst = graph.edge_list[:, 0], graph.edge_list[:, 1]
+        edge_mask = node_mask[edge_src] & node_mask[edge_dst]
+        return graph.edge_mask(edge_mask)
+
     def bellmanford(self, graph, h_index, r_index, separate_grad=False):
         query = self.query(r_index)
         index = h_index.unsqueeze(-1).expand_as(query)
@@ -142,6 +177,9 @@ class NeuralBellmanFordNetwork(nn.Module, core.Configurable):
             h_index = h_index.view(-1, 1)
             t_index = t_index.view(-1, 1)
             r_index = torch.zeros_like(h_index)
+
+        if self.ppr_k is not None:
+            graph = self.ppr_subgraph(graph, h_index[:, 0], k=self.ppr_k)
 
         assert (h_index[:, [0]] == h_index).all()
         assert (r_index[:, [0]] == r_index).all()
